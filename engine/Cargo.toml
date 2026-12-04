@@ -1,0 +1,27 @@
+[package]
+name = "loom-guide-engine"
+version = "0.1.0"
+edition = "2021"
+publish = false
+license = "AGPL-3.0-only"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+# Loom's real planner, rewriter, matcher and graph code, used as is (read-only, by path).
+loom-core = { path = "../../Loom/crates/loom-core" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+wasm-bindgen = "=0.2.130"
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+js-sys = "0.3"
+
+[dev-dependencies]
+# Native-only: run the same requests through Loom's real SQLite store and compare.
+loom-store = { path = "../../Loom/crates/loom-store" }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "time"] }
+loom-server = { path = "../../Loom/crates/loom-server" }
+axum = "0.8"
+reqwest = { version = "0.12", default-features = false, features = ["json"] }

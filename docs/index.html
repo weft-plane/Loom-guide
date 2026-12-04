@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Loom: set it up, and try it first</title>
+    <meta name="description" content="Loom sits between your AI agent and the model API and lets you see, plan and edit the context it sends. Try the real interface in your browser, then set it up in a few steps." />
+    <link rel="stylesheet" href="style.css" />
+    <script src="config.js"></script>
+  </head>
+  <body data-system="unix">
+    <header class="top">
+      <div class="wrap">
+        <a class="brand" href="#top">Loom</a>
+        <nav>
+          <a href="#what">What it is</a>
+          <a href="#try">Try it</a>
+          <a href="#setup">Set it up</a>
+          <a href="#check">Check it works</a>
+          <a href="#help">If something is off</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <div class="wrap hero" id="what">
+        <h1>See, and control, what your AI agent sends to the model.</h1>
+        <p class="lead">
+          Loom is a local proxy between an agent and the model API. It records every request as a graph of context, plans what to keep, summarize or
+          drop to fit a token budget, and lets you edit that plan. In Enforce mode the request is rewritten to match before it leaves your machine.
+        </p>
+        <div class="btns">
+          <a class="btn primary" href="#try">Try the live demo</a>
+          <a class="btn" href="#setup">Set it up on your machine</a>
+        </div>
+        <div class="points">
+          <div class="point"><b>Everything is visible</b><span>Each message, tool call and tool result becomes a node you can read, score and inspect.</span></div>
+          <div class="point"><b>Your edits really apply</b><span>Pin, drop, summarize or rewrite a node. In Enforce mode the model receives exactly that.</span></div>
+          <div class="point"><b>It cannot break your agent</b><span>If Loom fails at anything, it forwards the original request untouched.</span></div>
+          <div class="point"><b>Local by default</b><span>One binary, one SQLite file, listening on your own machine only.</span></div>
+        </div>
+      </div>
+
+      <section id="try">
+        <div class="wrap">
+          <h2>Try it first</h2>
+          <p class="sub">
+            Below is Loom's real web interface, running entirely in your browser on a small sample session (an agent fixing a parser bug, with sub-agents).
+            Click around, or take the guided tour that explains every feature one step at a time.
+          </p>
+          <div class="demo-frame">
+            <div class="demo-bar">
+              <span class="dots"><i></i><i></i><i></i></span>
+              <span>Interactive demo · sample data</span>
+              <span class="spacer"></span>
+              <button class="linkbtn" id="tour-btn" type="button">Start the guided tour</button>
+              <a href="demo/" target="_blank" rel="noopener">Open full screen</a>
+            </div>
+            <iframe id="demo" src="demo/" title="Loom interactive demo" loading="lazy"></iframe>
+          </div>
+          <p class="note">
+            <b>How the demo works.</b> It is the same interface and the same planner as the real Loom, compiled to run in your browser. Nothing is sent
+            anywhere, nothing is saved, and reloading resets it. It cannot connect to an agent: to use Loom on your own agent, set it up below.
+          </p>
+        </div>
+      </section>
+
+      <section id="setup">
+        <div class="wrap">
+          <h2>Set it up</h2>
+          <p class="sub">About ten minutes. You build Loom once, start it, and point your agent at it. Pick your system for the commands:</p>
+          <div class="os" role="group" aria-label="Your system">
+            <button type="button" data-pick="unix" aria-pressed="true">macOS / Linux</button>
+            <button type="button" data-pick="win" aria-pressed="false">Windows (PowerShell)</button>
+          </div>
+
+          <ol class="steps" style="margin-top: 18px">
+            <li class="step">
+              <h3>Install what it needs</h3>
+              <ul>
+                <li><b>Rust</b> (a recent stable toolchain, from <a href="https://rustup.rs" target="_blank" rel="noopener">rustup.rs</a>)</li>
+                <li><b>Node.js</b> 18 or newer (to build the web interface)</li>
+                <li><b>Git</b></li>
+                <li>Optional: <b>Python 3</b>, only for the small example agent</li>
+              </ul>
+              <div class="code"><pre>rustc --version
+node --version
+git --version</pre><button class="copy" type="button">Copy</button></div>
+              <p>Each should print a version. If one says "not found", install it first.</p>
+            </li>
+
+            <li class="step">
+              <h3>Get the code</h3>
+              <div class="code"><pre id="clone-cmd">git clone &lt;repository-url&gt; loom
+cd loom</pre><button class="copy" type="button">Copy</button></div>
+            </li>
+
+            <li class="step">
+              <h3>Build the web interface</h3>
+              <p>The interface is built once and embedded into the Loom program.</p>
+              <div class="code" data-os="unix"><pre>cd ui
+npm install
+npm run build
+cd ..</pre><button class="copy" type="button">Copy</button></div>
+              <div class="code" data-os="win"><pre>cd ui
+npm install
+npm run build
+cd ..</pre><button class="copy" type="button">Copy</button></div>
+              <p>It finishes with a list of files and no errors.</p>
+            </li>
+
+            <li class="step">
+              <h3>Start Loom</h3>
+              <div class="code"><pre>cargo run --release</pre><button class="copy" type="button">Copy</button></div>
+              <p>The first build takes a few minutes. When it is running, leave this window open: Loom now listens on <code>http://localhost:7070</code>.</p>
+            </li>
+
+            <li class="step">
+              <h3>Open the interface</h3>
+              <p>
+                Go to <a href="http://localhost:7070" target="_blank" rel="noopener"><code>http://localhost:7070</code></a>. It is empty until an agent sends something.
+                Press <b>Tutorial</b> in the top bar for the same guided tour as above, on a sample session of your own copy.
+              </p>
+            </li>
+
+            <li class="step">
+              <h3>Point your agent at Loom</h3>
+              <p>In the terminal where your agent runs, set the base URL of the API it talks to, then start the agent as usual.</p>
+              <p><b>Anthropic</b></p>
+              <div class="code" data-os="unix"><pre>export ANTHROPIC_BASE_URL=http://localhost:7070</pre><button class="copy" type="button">Copy</button></div>
+              <div class="code" data-os="win"><pre>$env:ANTHROPIC_BASE_URL = "http://localhost:7070"</pre><button class="copy" type="button">Copy</button></div>
+              <p><b>OpenAI, or anything OpenAI-compatible</b></p>
+              <div class="code" data-os="unix"><pre>export OPENAI_BASE_URL=http://localhost:7070/v1</pre><button class="copy" type="button">Copy</button></div>
+              <div class="code" data-os="win"><pre>$env:OPENAI_BASE_URL = "http://localhost:7070/v1"</pre><button class="copy" type="button">Copy</button></div>
+              <p>Your API key stays where it is: Loom passes it through to the provider and does not store it.</p>
+            </li>
+
+            <li class="step">
+              <h3>Run your agent, and watch it appear</h3>
+              <p>
+                Each conversation shows up in the interface as a <b>session</b>. To give one a name instead of an automatic one, have your agent send the header
+                <code>x-loom-session: my-task</code>. For a helper agent, also send <code>x-loom-parent-session</code> (the parent's name) and optionally
+                <code>x-loom-agent</code> (a label such as <code>researcher</code>); Loom links them into a tree.
+              </p>
+              <p>No agent handy? <code>examples/agent.py</code> is a small tool-using agent that works with any OpenAI-compatible model, including a local one.</p>
+            </li>
+
+            <li class="step">
+              <h3>Try Enforce, and see it work</h3>
+              <p>Every session starts in <b>Observe</b>, where the model always gets your original request. To let Loom rewrite requests:</p>
+              <ul>
+                <li>Open the session, then the <b>Plan</b> tab.</li>
+                <li>Set the mode to <b>Enforce</b> and a budget smaller than the context (for example 2,000 tokens).</li>
+                <li>Let the agent send another request, then open <b>Turn diff</b> to compare what the agent sent with what the model received.</li>
+              </ul>
+              <p>The demo above does exactly this in its tour: use <b>Start the guided tour</b> and look for the Enforce step.</p>
+            </li>
+
+            <li class="step optional">
+              <h3>Use a model for summaries <em>optional</em></h3>
+              <p>Without one, Enforce can only keep or drop. To let it summarize instead, give Loom a model. For example a local one with Ollama:</p>
+              <div class="code" data-os="unix"><pre>ollama pull qwen3:8b
+export LOOM_OPENAI_UPSTREAM=http://localhost:11434
+export LOOM_SUMMARIZER_MODEL=qwen3:8b
+export LOOM_SUMMARIZER_URL=http://localhost:11434
+cargo run --release</pre><button class="copy" type="button">Copy</button></div>
+              <div class="code" data-os="win"><pre>ollama pull qwen3:8b
+$env:LOOM_OPENAI_UPSTREAM = "http://localhost:11434"
+$env:LOOM_SUMMARIZER_MODEL = "qwen3:8b"
+$env:LOOM_SUMMARIZER_URL = "http://localhost:11434"
+cargo run --release</pre><button class="copy" type="button">Copy</button></div>
+            </li>
+
+            <li class="step optional">
+              <h3>Share one Loom with a team <em>optional</em></h3>
+              <p>
+                Loom only listens on your own machine unless you say otherwise. To let teammates use it over a network, set an access token (at least 8
+                characters; use <code>alice:secret,bob:secret</code> for one per person) and the address to listen on:
+              </p>
+              <div class="code" data-os="unix"><pre>export LOOM_API_TOKEN=pick-a-long-random-secret
+export LOOM_LISTEN=0.0.0.0:7070
+cargo run --release</pre><button class="copy" type="button">Copy</button></div>
+              <div class="code" data-os="win"><pre>$env:LOOM_API_TOKEN = "pick-a-long-random-secret"
+$env:LOOM_LISTEN = "0.0.0.0:7070"
+cargo run --release</pre><button class="copy" type="button">Copy</button></div>
+              <p>Loom refuses to listen beyond your machine without a token. Everyone with a token sees all sessions, so share it only with people you trust.</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section id="check">
+        <div class="wrap">
+          <h2>Check that it works</h2>
+          <p class="sub">Three quick signs, in order:</p>
+          <ol>
+            <li><b>The interface loads</b> at <code>http://localhost:7070</code> (an empty list is normal at first).</li>
+            <li><b>A session appears</b> a moment after your agent sends its first request, with a growing number of turns and nodes.</li>
+            <li><b>Your edit changes what the model receives:</b> in a session set to Enforce, drop a node, send another request, and see it listed as removed in the <b>Turn diff</b> tab.</li>
+          </ol>
+          <p class="note warn">
+            <b>If Enforce seems to do nothing</b>, one of these is usually why: the mode is not Enforce; the agent has not sent a new request since your edit
+            (edits apply to the next one); the budget is bigger than the context, so nothing needs trimming; or the node is protected (the system prompt,
+            pinned nodes, the latest user message and the newest few nodes are never removed). The Plan tab states the reason for every decision.
+          </p>
+        </div>
+      </section>
+
+      <section id="help">
+        <div class="wrap">
+          <h2>If something is off</h2>
+          <table>
+            <thead><tr><th>What you see</th><th>What to do</th></tr></thead>
+            <tbody>
+              <tr><td>The page says the web UI is not built</td><td>Run the build in the <code>ui</code> folder (<code>npm install</code>, <code>npm run build</code>), then start Loom again.</td></tr>
+              <tr><td>Port 7070 is already in use</td><td>Pick another with <code>LOOM_LISTEN</code>, for example <code>127.0.0.1:7071</code>, and use that port everywhere above.</td></tr>
+              <tr><td>The agent works but nothing appears in Loom</td><td>The base URL is not reaching Loom. Check the variable is set in the same terminal the agent runs from, and that OpenAI-style URLs end in <code>/v1</code>.</td></tr>
+              <tr><td>Loom will not start when set to listen on a network address</td><td>It needs <code>LOOM_API_TOKEN</code>. This protects you from exposing it by accident.</td></tr>
+              <tr><td>Something fails inside Loom</td><td>It forwards your original request and keeps going, so your agent is never blocked. The Plan tab and Loom's log say what happened.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        The demo above runs Loom's own planner and rewriter, compiled to WebAssembly, behind Loom's real interface. It is for illustration; the real Loom runs on your machine.
+      </div>
+    </footer>
+
+    <script src="guide.js"></script>
+  </body>
+</html>
