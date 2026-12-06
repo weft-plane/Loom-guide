@@ -7,8 +7,10 @@
     <meta name="description" content="Loom sits between your AI agent and the model API and lets you see, plan and edit the context it sends. Try the real interface in your browser, then set it up in a few steps." />
     <link rel="stylesheet" href="style.css" />
     <script src="config.js"></script>
+    <script>document.documentElement.classList.add("js");</script>
   </head>
   <body data-system="unix">
+    <canvas id="bg" aria-hidden="true"></canvas>
     <header class="top">
       <div class="wrap">
         <a class="brand" href="#top">Loom</a>
@@ -257,5 +259,6 @@ cargo run --release</pre><button class="copy" type="button">Copy</button></div>
     </footer>
 
     <script src="guide.js"></script>
+    <script src="fx.js"></script>
   </body>
 </html>
