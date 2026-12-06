@@ -31,6 +31,7 @@
 /* ---------- fonts (bundled in fonts/, nothing is loaded from other sites) ---------- */
 @font-face { font-family: "Geist"; font-style: normal; font-weight: 500 700; font-display: swap; src: url("fonts/Geist.woff2") format("woff2"); }
 @font-face { font-family: "Space Grotesk"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("fonts/SpaceGrotesk.woff2") format("woff2"); }
+@font-face { font-family: "Instrument Serif"; font-style: italic; font-weight: 400; font-display: swap; src: url("fonts/InstrumentSerif-Italic.woff2") format("woff2"); }
 @font-face { font-family: "Inter"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("fonts/Inter.woff2") format("woff2"); }
 @font-face { font-family: "Inter"; font-style: italic; font-weight: 400 700; font-display: swap; src: url("fonts/Inter-Italic.woff2") format("woff2"); }
 @font-face { font-family: "JetBrains Mono"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("fonts/JetBrainsMono.woff2") format("woff2"); }
@@ -253,7 +254,7 @@ footer { border-top: 1px solid var(--line); padding: 28px 0 48px; color: var(--m
 .hero h1 { background: none; color: var(--text); -webkit-background-clip: border-box; background-clip: border-box; margin: 0 0 18px; line-height: 1.12; }
 .hero h1 .h-a { font-family: var(--f-head); font-weight: 700; display: block; font-size: clamp(2.5rem, 6vw, 5rem); letter-spacing: -0.03em; }
 .hero h1 .h-b {
-  display: block; margin-top: 8px; font-family: var(--f-body); font-style: italic; font-size: clamp(1.25rem, 3.2vw, 2.7rem); font-weight: 600; letter-spacing: -0.02em; text-wrap: balance; padding-right: 0.12em;
+  display: block; margin-top: 6px; font-family: "Instrument Serif", serif; font-style: italic; font-size: clamp(1.6rem, 4.2vw, 3.5rem); font-weight: 400; letter-spacing: 0; line-height: 1.15; text-wrap: balance; padding-right: 0.12em;
   background: linear-gradient(100deg, hsl(214 90% 70%), hsl(224 85% 62%), hsl(236 80% 72%)); -webkit-background-clip: text; background-clip: text; color: transparent;
 }
 @media (min-width: 900px) { .hero h1 .h-b { white-space: nowrap; } }
