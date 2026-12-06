@@ -28,16 +28,26 @@
   }
 }
 
+/* ---------- fonts (bundled in fonts/, nothing is loaded from other sites) ---------- */
+@font-face { font-family: "Geist"; font-style: normal; font-weight: 500 700; font-display: swap; src: url("fonts/Geist.woff2") format("woff2"); }
+@font-face { font-family: "Space Grotesk"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("fonts/SpaceGrotesk.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("fonts/Inter.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-style: italic; font-weight: 400 700; font-display: swap; src: url("fonts/Inter-Italic.woff2") format("woff2"); }
+@font-face { font-family: "JetBrains Mono"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("fonts/JetBrainsMono.woff2") format("woff2"); }
+:root { --f-body: "Inter", sans-serif; --f-head: "Space Grotesk", sans-serif; --f-brand: "Geist", sans-serif; --f-mono: "JetBrains Mono", monospace; }
+
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 70px; }
 body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font: 16px/1.6 var(--f-body);
 }
 a { color: var(--accent); }
-code, pre, kbd { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.92em; }
+code, pre, kbd { font-family: var(--f-mono); font-size: 0.9em; }
+button, input, textarea, select { font-family: inherit; }
+h1, h2, h3, th, .btn, .cta, #site-nav a, .os button, .point b { font-family: var(--f-head); }
 code { background: var(--code-bg); padding: 0.1em 0.35em; border-radius: 4px; }
 .wrap { max-width: 2200px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 72px); }
 
@@ -176,15 +186,13 @@ footer { border-top: 1px solid var(--line); padding: 28px 0 48px; color: var(--m
 }
 
 /* ---------- navigation bar ---------- */
-@font-face { font-family: "Plus Jakarta Sans"; font-style: normal; font-weight: 500 700; font-display: swap; src: url("fonts/PlusJakartaSans.woff2") format("woff2"); }
-.top { font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
 .skip { position: absolute; left: 12px; top: -48px; z-index: 30; background: var(--accent); color: var(--accent-text); padding: 8px 14px; border-radius: 8px; text-decoration: none; font-weight: 600; transition: top 0.15s; }
 .skip:focus { top: 8px; }
 .top { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--bg) 88%, transparent); border-bottom: 1px solid var(--line); transition: box-shadow 0.25s, background 0.25s; }
 .top.scrolled { box-shadow: 0 8px 24px -14px rgba(0, 0, 0, 0.45); background: color-mix(in srgb, var(--bg) 95%, transparent); }
 .bar { display: flex; align-items: center; gap: 22px; height: 70px; transition: height 0.25s; position: relative; }
 .top.scrolled .bar { height: 60px; }
-.brand { display: inline-flex; align-items: center; gap: 9px; font-weight: 700; font-size: 1.45rem; letter-spacing: -0.01em; text-decoration: none; color: var(--text); border-radius: 10px; padding: 4px 6px 4px 2px; }
+.brand { font-family: var(--f-brand); display: inline-flex; align-items: center; gap: 9px; font-weight: 700; font-size: 1.45rem; letter-spacing: -0.01em; text-decoration: none; color: var(--text); border-radius: 10px; padding: 4px 6px 4px 2px; }
 .brand .mark { width: 36px; height: 36px; border-radius: 10px; display: block; box-shadow: 0 0 0 1px hsl(224 85% 62% / 0.35), 0 4px 12px -6px rgba(0, 0, 0, 0.5); transition: transform 0.4s cubic-bezier(0.2, 1.6, 0.3, 1); }
 .brand:hover .mark { transform: rotate(-12deg) scale(1.08); }
 
@@ -216,10 +224,10 @@ footer { border-top: 1px solid var(--line); padding: 28px 0 48px; color: var(--m
 .menu-btn[aria-expanded="true"] i:nth-child(2) { opacity: 0; }
 .menu-btn[aria-expanded="true"] i:nth-child(3) { top: 19px; transform: rotate(-45deg); }
 
-@media (max-width: 1020px) {
+@media (max-width: 1180px) {
   .gh { display: none; }
 }
-@media (max-width: 860px) {
+@media (max-width: 1000px) {
   .menu-btn { display: block; }
   .bar-actions { margin-left: 0; }
   .cta { padding: 8px 15px; }
@@ -241,3 +249,17 @@ footer { border-top: 1px solid var(--line); padding: 28px 0 48px; color: var(--m
 }
 .hero .btns { justify-content: center; }
 .hero .point { text-align: left; }
+/* hero heading: a larger first line, a slightly smaller second line */
+.hero h1 { background: none; color: var(--text); -webkit-background-clip: border-box; background-clip: border-box; margin: 0 0 18px; line-height: 1.12; }
+.hero h1 .h-a { font-family: var(--f-head); font-weight: 700; display: block; font-size: clamp(2.5rem, 6vw, 5rem); letter-spacing: -0.03em; }
+.hero h1 .h-b {
+  display: block; margin-top: 8px; font-family: var(--f-body); font-style: italic; font-size: clamp(1.25rem, 3.2vw, 2.7rem); font-weight: 600; letter-spacing: -0.02em; text-wrap: balance; padding-right: 0.12em;
+  background: linear-gradient(100deg, hsl(214 90% 70%), hsl(224 85% 62%), hsl(236 80% 72%)); -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+@media (min-width: 900px) { .hero h1 .h-b { white-space: nowrap; } }
+/* long unbroken strings (the checksum) must wrap on a phone */
+code { overflow-wrap: anywhere; }
+.os button, .copy { font-family: var(--f-head); }
+.copy { font-family: var(--f-body); }
+/* never scroll sideways: anything wider than the screen is clipped, not revealed as empty space */
+html, body { max-width: 100%; overflow-x: clip; }
