@@ -5,12 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Loom: set it up, and try it first</title>
     <meta name="description" content="Loom sits between your AI agent and the model API and lets you see, plan and edit the context it sends. Try the real interface in your browser, then set it up in a few steps." />
-    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="style.css?v=3" />
     <script src="config.js"></script>
     <script>document.documentElement.classList.add("js");</script>
   </head>
   <body data-system="unix">
-    <canvas id="bg" aria-hidden="true"></canvas>
+    <canvas id="bg" aria-hidden="true" style="position:fixed;top:0;left:0;width:100%;height:100%;z-index:-1;pointer-events:none"></canvas>
     <header class="top">
       <div class="wrap">
         <a class="brand" href="#top">Loom</a>
@@ -258,7 +258,7 @@ cargo run --release</pre><button class="copy" type="button">Copy</button></div>
       </div>
     </footer>
 
-    <script src="guide.js"></script>
-    <script src="fx.js"></script>
+    <script src="guide.js?v=3"></script>
+    <script src="fx.js?v=3"></script>
   </body>
 </html>
