@@ -1,3 +1,6 @@
 target/
 pkg/
 node_modules/
+
+# archives are published elsewhere (GitHub Releases), never committed
+*.zip
