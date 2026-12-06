@@ -15,6 +15,7 @@
         <nav>
           <a href="#what">What it is</a>
           <a href="#try">Try it</a>
+          <a href="#download">Download</a>
           <a href="#setup">Set it up</a>
           <a href="#check">Check it works</a>
           <a href="#help">If something is off</a>
@@ -61,6 +62,31 @@
           <p class="note">
             <b>How the demo works.</b> It is the same interface and the same planner as the real Loom, compiled to run in your browser. Nothing is sent
             anywhere, nothing is saved, and reloading resets it. It cannot connect to an agent: to use Loom on your own agent, set it up below.
+          </p>
+        </div>
+      </section>
+
+      <section id="download">
+        <div class="wrap">
+          <h2>Download for Windows</h2>
+          <p class="sub">No Rust or Node needed: a ready-made build of Loom for Windows (64-bit).</p>
+          <div class="btns">
+            <a class="btn primary" href="download/loom-windows-x64.zip" download>Download loom-windows-x64.zip (4.9 MB)</a>
+          </div>
+          <ol class="steps" style="margin-top: 18px">
+            <li class="step">
+              <h3>Unzip it and double-click <code>loom.exe</code></h3>
+              <p>A window opens and your browser goes to Loom. If the browser does not open, go to <code>http://localhost:7070</code>. Closing the window stops Loom.</p>
+            </li>
+            <li class="step">
+              <h3>Point your agent at it</h3>
+              <p>Then follow "Point your agent at Loom" in the steps below, further down. You can skip the install and build steps.</p>
+            </li>
+          </ol>
+          <p class="note warn">
+            <b>Early preview.</b> Windows may show a "Windows protected your PC" warning the first time, because the file is not signed: choose
+            "More info", then "Run anyway", if you trust this page. macOS and Linux: build from source below. To check the file, its SHA-256 is
+            <code>eaf762980ecb699ff6f5a7e26f3b73c0a085b11b9948649500732a8b2f5f710a</code> (<code>Get-FileHash loom-windows-x64.zip</code> in PowerShell).
           </p>
         </div>
       </section>
