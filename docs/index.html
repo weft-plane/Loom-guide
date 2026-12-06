@@ -5,24 +5,43 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Loom: set it up, and try it first</title>
     <meta name="description" content="Loom sits between your AI agent and the model API and lets you see, plan and edit the context it sends. Try the real interface in your browser, then set it up in a few steps." />
-    <link rel="stylesheet" href="style.css?v=4" />
+    <link rel="stylesheet" href="style.css?v=6" />
     <script src="config.js"></script>
     <script>document.documentElement.classList.add("js");</script>
   </head>
   <body data-system="unix">
     <canvas id="bg" aria-hidden="true" style="position:fixed;top:0;left:0;width:100%;height:100%;z-index:-1;pointer-events:none"></canvas>
-    <header class="top">
-      <div class="wrap">
-        <a class="brand" href="#top">Loom</a>
-        <nav>
+    <a class="skip" href="#what">Skip to the content</a>
+    <header class="top" id="top-bar">
+      <div class="wrap bar">
+        <a class="brand" href="#top" aria-label="Loom, back to the top">
+          <svg class="mark" viewBox="0 0 32 32" width="26" height="26" aria-hidden="true">
+            <rect x="1" y="1" width="30" height="30" rx="9" fill="url(#lg)"/>
+            <path d="M11 7v18M21 7v18M7 11h18M7 21h18" stroke="#fff" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+            <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6f8cff"/><stop offset="1" stop-color="#3b4fe0"/></linearGradient></defs>
+          </svg>
+          <span>Loom</span>
+        </a>
+        <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open the menu">
+          <i></i><i></i><i></i>
+        </button>
+        <nav id="site-nav" aria-label="Sections">
+          <span class="nav-pill" aria-hidden="true"></span>
           <a href="#what">What it is</a>
           <a href="#try">Try it</a>
           <a href="#download">Download</a>
           <a href="#setup">Set it up</a>
           <a href="#check">Check it works</a>
-          <a href="#help">If something is off</a>
+          <a href="#help">Help</a>
         </nav>
+        <div class="bar-actions">
+          <a class="gh" id="gh-link" href="#" target="_blank" rel="noopener" hidden aria-label="Loom on GitHub" title="Loom on GitHub">
+            <svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+          </a>
+          <a class="cta" href="#download">Download</a>
+        </div>
       </div>
+      <div class="progress" aria-hidden="true"><i id="progress"></i></div>
     </header>
 
     <main id="top">
@@ -258,7 +277,8 @@ cargo run --release</pre><button class="copy" type="button">Copy</button></div>
       </div>
     </footer>
 
-    <script src="guide.js?v=4"></script>
-    <script src="fx.js?v=4"></script>
+    <script src="guide.js?v=6"></script>
+    <script src="fx.js?v=6"></script>
+    <script src="nav.js?v=6"></script>
   </body>
 </html>
