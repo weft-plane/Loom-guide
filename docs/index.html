@@ -5,10 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Loom: set it up, and try it first</title>
     <meta name="description" content="Loom sits between your AI agent and the model API and lets you see, plan and edit the context it sends. Try the real interface in your browser, then set it up in a few steps." />
-    <link rel="icon" type="image/png" href="favicon.png?v=23" />
+    <link rel="icon" type="image/png" href="favicon.png?v=36" />
     <link rel="preload" href="fonts/Inter.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="fonts/SpaceGrotesk.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="style.css?v=23" />
+    <link rel="stylesheet" href="style.css?v=36" />
     <script src="config.js"></script>
     <script>document.documentElement.classList.add("js");</script>
   </head>
@@ -18,7 +18,7 @@
     <header class="top" id="top-bar">
       <div class="wrap bar">
         <a class="brand" href="#top" aria-label="Loom, back to the top">
-          <img class="mark" src="logo.png?v=23" width="36" height="36" alt="" />
+          <img class="mark" src="logo.png?v=36" width="36" height="36" alt="" />
           <span>Loom</span>
         </a>
         <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open the menu">
@@ -27,6 +27,7 @@
         <nav id="site-nav" aria-label="Sections">
           <span class="nav-pill" aria-hidden="true"></span>
           <a href="#what">What it is</a>
+          <a href="#how">How it works</a>
           <a href="#try">Try it</a>
           <a href="#download">Download</a>
           <a href="#setup">Set it up</a>
@@ -61,6 +62,125 @@
           <div class="point"><b>Local by default</b><span>One binary, one SQLite file, listening on your own machine only.</span></div>
         </div>
       </div>
+
+      <section id="how">
+        <div class="wrap">
+          <h2>How it sits in the middle</h2>
+          <p class="sub">
+            Your agent talks to Loom instead of the model. Loom records and plans each request, applies your edits, checks the result, and only then
+            forwards it. Every dot below is a request on its way. The Edit step is where Loom changes it, so that is where the colours change.
+          </p>
+          <div class="legend" aria-hidden="true">
+            <span><i class="dot d-orig"></i>As the agent sent it</span>
+            <span><i class="dot d-pin"></i>Pinned</span>
+            <span><i class="dot d-weight"></i>Weighted</span>
+            <span><i class="dot d-rewrite"></i>Rewritten</span>
+            <span><i class="dot d-cut"></i>Summarized or dropped</span>
+            <span><i class="dot d-resp"></i>Response</span>
+            <span><i class="dash"></i>Fail-open path</span>
+          </div>
+          <div class="flow-wrap">
+          <svg class="flow flow-wide" viewBox="0 0 1200 510" role="img" aria-labelledby="flow-title-w" data-layout="wide">
+            <title id="flow-title-w">Diagram: the agent's request goes through Loom's Record, Plan, Edit and Validate steps to the model, and the response comes back. The Edit step, where your pins, weights, rewrites and summaries apply, is highlighted.</title>
+            <defs>
+              <radialGradient id="ey-g" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="62"><stop offset="0.29" stop-color="hsl(190 95% 66%)" stop-opacity="0.95"/><stop offset="0.6" stop-color="hsl(200 95% 62%)" stop-opacity="0.4"/><stop offset="1" stop-color="hsl(210 95% 60%)" stop-opacity="0"/></radialGradient>
+              <linearGradient id="eg-w" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="hsl(46 95% 62%)"/><stop offset="0.35" stop-color="hsl(318 85% 64%)"/><stop offset="0.7" stop-color="hsl(186 92% 58%)"/><stop offset="1" stop-color="hsl(18 92% 62%)"/></linearGradient>
+            </defs>
+            <path class="p-bypass" d="M 160,150 C 160,40 1040,40 1040,150" fill="none"/>
+            <text class="lbl small" x="600" y="30" text-anchor="middle">If anything fails, the original request goes straight through</text>
+            <path class="p-line p-main" d="M 160,192 L 1040,192" fill="none"/>
+            <path class="p-line p-resp" d="M 1115,234 C 1115,382 85,382 85,234" fill="none"/>
+            <text class="lbl small" x="330" y="398" text-anchor="middle">The response comes back the same way</text>
+            <path class="p-line p-edit" d="M 653,414 C 653,370 653,350 653,312" fill="none"/>
+
+            <rect class="box" x="10" y="150" width="150" height="84" rx="20"/>
+            <text class="lbl title" x="85" y="187" text-anchor="middle">Your agent</text>
+            <text class="lbl small" x="85" y="210" text-anchor="middle">Claude Code, SDKs</text>
+
+            <rect class="loom" x="190" y="84" width="820" height="246" rx="28"/>
+            <text class="lbl tag" x="212" y="112">LOOM</text>
+
+            <g class="stage" data-t0="0.0591" data-t1="0.1841"><rect x="212" y="154" width="110" height="76" rx="16"/><text class="lbl st" x="267" y="182" text-anchor="middle">Record</text><text class="lbl small" x="267" y="215" text-anchor="middle">saves nodes</text></g>
+            <g class="stage" data-t0="0.2159" data-t1="0.3409"><rect x="350" y="154" width="110" height="76" rx="16"/><text class="lbl st" x="405" y="182" text-anchor="middle">Plan</text><text class="lbl small" x="405" y="215" text-anchor="middle">keep or drop</text></g>
+            <g class="stage edit-stage" data-t0="0.3727" data-t1="0.7477"><rect x="488" y="104" width="330" height="206" rx="22"/><text class="lbl edit-title" x="653" y="136" text-anchor="middle">EDIT</text><text class="lbl small" x="653" y="156" text-anchor="middle">your changes apply here</text>
+            <g class="chips">
+              <g class="chip c-pin" data-type="pin"><rect x="506" y="210" width="140" height="38" rx="19"/><text x="576" y="234" text-anchor="middle">Pin</text></g>
+              <g class="chip c-weight" data-type="weight"><rect x="660" y="210" width="140" height="38" rx="19"/><text x="730" y="234" text-anchor="middle">Weight</text></g>
+              <g class="chip c-rewrite" data-type="rewrite"><rect x="506" y="256" width="140" height="38" rx="19"/><text x="576" y="280" text-anchor="middle">Rewrite text</text></g>
+              <g class="chip c-cut" data-type="cut"><rect x="660" y="256" width="140" height="38" rx="19"/><text x="730" y="280" text-anchor="middle">Summarize or drop</text></g>
+            </g></g>
+            <g class="stage" data-t0="0.7795" data-t1="0.9045"><rect x="846" y="154" width="110" height="76" rx="16"/><text class="lbl st" x="901" y="182" text-anchor="middle">Validate</text><text class="lbl small" x="901" y="215" text-anchor="middle">then sends</text></g>
+
+            <rect class="box" x="1040" y="150" width="150" height="84" rx="20"/>
+            <text class="lbl title" x="1115" y="187" text-anchor="middle">Model API</text>
+            <text class="lbl small" x="1115" y="210" text-anchor="middle">OpenAI, Anthropic</text>
+
+            <rect class="box you" x="523" y="414" width="260" height="84" rx="20"/>
+            <text class="lbl small strong" x="653" y="486" text-anchor="middle">You, in the web UI</text>
+            <g class="eye" transform="translate(653,463) scale(0.8)">
+              <g class="eye-turn">
+                <path class="eye-beam" d="M -6.74,-16.7 L -23.2,-57.5 A 62 62 0 0 1 23.2,-57.5 L 6.74,-16.7 Z"/>
+                <path class="eye-shape" d="M -18,0 A 18 18 0 0 1 18,0 Z"/>
+                <clipPath id="eye-clip"><path d="M -18,0 A 18 18 0 0 1 18,0 Z"/></clipPath>
+                <g clip-path="url(#eye-clip)"><circle class="eye-iris" cx="0" cy="-18" r="8"/>
+                <circle class="eye-pupil" cx="0" cy="-18" r="3.8"/>
+                <circle class="eye-glint" cx="-2" cy="-14.6" r="1.1"/></g>
+              </g>
+            </g>
+
+            <g class="dots"></g>
+          </svg>
+          <svg class="flow flow-narrow" viewBox="0 0 360 830" role="img" aria-labelledby="flow-title-n" data-layout="narrow">
+            <title id="flow-title-n">Diagram: the agent's request goes down through Loom's Record, Plan, Edit and Validate steps to the model, and the response comes back up. The Edit step, where your pins, weights, rewrites and summaries apply, is highlighted.</title>
+            <defs>
+              <linearGradient id="eg-n" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="hsl(46 95% 62%)"/><stop offset="0.35" stop-color="hsl(318 85% 64%)"/><stop offset="0.7" stop-color="hsl(186 92% 58%)"/><stop offset="1" stop-color="hsl(18 92% 62%)"/></linearGradient>
+            </defs>
+            <path class="p-bypass" d="M 80,42 C 8,42 8,762 80,762" fill="none"/>
+            <path class="p-line p-main" d="M 180,74 L 180,730" fill="none"/>
+            <path class="p-line p-resp" d="M 280,762 C 352,762 352,42 280,42" fill="none"/>
+
+            <rect class="box" x="80" y="10" width="200" height="64" rx="18"/>
+            <text class="lbl title" x="180" y="38" text-anchor="middle">Your agent</text>
+            <text class="lbl small" x="180" y="58" text-anchor="middle">Claude Code, scripts</text>
+
+            <rect class="loom" x="48" y="106" width="264" height="570" rx="24"/>
+            <text class="lbl tag" x="64" y="130">LOOM</text>
+
+            <g class="stage" data-t0="0.1159" data-t1="0.2256"><rect x="62" y="150" width="236" height="72" rx="16"/><text class="lbl st" x="76" y="192">Record</text><text class="lbl small" x="194" y="192">saves nodes</text></g>
+            <g class="stage" data-t0="0.2622" data-t1="0.372"><rect x="62" y="246" width="236" height="72" rx="16"/><text class="lbl st" x="76" y="288">Plan</text><text class="lbl small" x="194" y="288">keep or drop</text></g>
+            <g class="stage edit-stage" data-t0="0.4085" data-t1="0.7287"><rect x="62" y="342" width="236" height="210" rx="20"/><text class="lbl edit-title" x="76" y="374">EDIT</text><text class="lbl small" x="194" y="374">your changes</text>
+              <g class="chips">
+                <g class="chip c-pin" data-type="pin"><rect x="74" y="414" width="98" height="36" rx="18"/><text x="123" y="437" text-anchor="middle">Pin</text></g>
+                <g class="chip c-weight" data-type="weight"><rect x="188" y="414" width="98" height="36" rx="18"/><text x="237" y="437" text-anchor="middle">Weight</text></g>
+                <g class="chip c-rewrite" data-type="rewrite"><rect x="74" y="460" width="98" height="36" rx="18"/><text x="123" y="483" text-anchor="middle">Rewrite</text></g>
+                <g class="chip c-cut" data-type="cut"><rect x="188" y="460" width="98" height="36" rx="18"/><text x="237" y="483" text-anchor="middle">Summarize</text></g>
+              </g></g>
+            <g class="stage" data-t0="0.7652" data-t1="0.875"><rect x="62" y="576" width="236" height="72" rx="16"/><text class="lbl st" x="76" y="618">Validate</text><text class="lbl small" x="194" y="618">then sends</text></g>
+
+            <rect class="box" x="80" y="730" width="200" height="64" rx="18"/>
+            <text class="lbl title" x="180" y="758" text-anchor="middle">Model API</text>
+            <text class="lbl small" x="180" y="778" text-anchor="middle">OpenAI, Anthropic</text>
+            <g class="dots"></g>
+          </svg>
+          </div>
+          <div class="points flow-steps">
+            <div class="point"><b>1. Record</b><span>Splits the request into nodes (messages, tool calls, results) and saves them in a local SQLite file.</span></div>
+            <div class="point"><b>2. Plan</b><span>Scores every node and decides what to keep, summarize or drop within your token budget, with a reason for each.</span></div>
+            <div class="point"><b>3. Edit</b><span>Your changes apply. In Enforce mode the request is rewritten to match them (details below).</span></div>
+            <div class="point"><b>4. Validate</b><span>Checks role order and tool pairing. If anything is wrong, Loom sends the original request unchanged.</span></div>
+          </div>
+          <div class="edit-focus">
+            <h3>Edit is where you are in control</h3>
+            <p>Every change you make in the web UI lands here. In Observe and Suggest modes the model still gets the original request. In Enforce mode it receives exactly what you set.</p>
+            <div class="edit-grid">
+              <div class="ed ed-pin"><b>Pin</b><span>A pinned node is never dropped. It stays in every request.</span></div>
+              <div class="ed ed-weight"><b>Weight</b><span>Set how much a node counts. A higher importance makes the plan keep it, a lower one lets it go first.</span></div>
+              <div class="ed ed-rewrite"><b>Rewrite text</b><span>Replace what a node says. The original is kept, and one click puts it back.</span></div>
+              <div class="ed ed-cut"><b>Summarize or drop</b><span>Force a node to be shortened or removed to save tokens. Restore brings it back.</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
 
       <section id="try">
         <div class="wrap">
@@ -276,8 +396,9 @@ cargo run --release</pre><button class="copy" type="button">Copy</button></div>
       </div>
     </footer>
 
-    <script src="guide.js?v=23"></script>
-    <script src="fx.js?v=23"></script>
-    <script src="nav.js?v=23"></script>
+    <script src="guide.js?v=36"></script>
+    <script src="fx.js?v=36"></script>
+    <script src="nav.js?v=36"></script>
+    <script src="flow.js?v=36"></script>
   </body>
 </html>

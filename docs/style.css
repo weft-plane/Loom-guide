@@ -265,3 +265,66 @@ code { overflow-wrap: anywhere; }
 /* never scroll sideways: anything wider than the screen is clipped, not revealed as empty space */
 html, body { max-width: 100%; overflow-x: clip; }
 .hero p.lead { text-wrap: balance; }
+
+/* ---------- architecture flow ---------- */
+.legend { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 0 0 16px; font-size: 0.92rem; color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: 8px; }
+.legend .dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
+.legend .d-orig { background: hsl(212 90% 62%); box-shadow: 0 0 10px hsl(212 95% 62% / 0.8); }
+.legend .d-edit { background: hsl(186 90% 52%); box-shadow: 0 0 10px hsl(186 95% 55% / 0.8); }
+.legend .d-pin { background: hsl(46 96% 60%); box-shadow: 0 0 10px hsl(46 96% 60% / 0.8); }
+.legend .d-weight { background: hsl(318 88% 64%); box-shadow: 0 0 10px hsl(318 90% 64% / 0.8); }
+.legend .d-rewrite { background: hsl(186 92% 54%); box-shadow: 0 0 10px hsl(186 95% 55% / 0.8); }
+.legend .d-cut { background: hsl(18 94% 60%); box-shadow: 0 0 10px hsl(18 95% 60% / 0.8); }
+.legend .d-resp { background: hsl(210 18% 72%); box-shadow: 0 0 8px hsl(210 18% 72% / 0.7); }
+.legend .dash { width: 26px; border-top: 2px dashed hsl(215 40% 60% / 0.8); display: inline-block; }
+.flow-wrap { border: 1px solid var(--line); border-radius: 22px; background: var(--panel); padding: clamp(10px, 2vw, 26px); margin-bottom: 18px; box-shadow: inset 0 0 22px -8px hsl(224 85% 62% / 0.35); }
+.flow { display: block; width: 100%; height: auto; overflow: visible; }
+.flow-narrow { display: none; max-width: 420px; margin: 0 auto; }
+@media (max-width: 1000px) { .flow-wide { display: none; } .flow-narrow { display: block; } }
+.flow .p-line { stroke: hsl(224 75% 62% / 0.5); stroke-width: 2; }
+.flow .p-bypass { stroke: hsl(215 40% 60% / 0.55); stroke-width: 1.6; stroke-dasharray: 6 7; }
+.flow .p-edit { stroke-dasharray: 3 6; stroke: hsl(186 70% 55% / 0.6); }
+.flow .box { fill: var(--panel); stroke: hsl(224 85% 62% / 0.65); stroke-width: 1.6; }
+.flow .box.you { fill: hsl(224 85% 60% / 0.14); }
+.flow .loom { fill: hsl(224 85% 60% / 0.07); stroke: hsl(224 85% 62% / 0.6); stroke-width: 1.6; }
+.flow .stage rect { fill: var(--panel); stroke: hsl(224 80% 62% / 0.6); stroke-width: 1.5; transition: stroke 0.25s, filter 0.25s; }
+.flow .stage.lit rect { stroke: hsl(190 92% 62%); filter: drop-shadow(0 0 7px hsl(200 95% 60% / 0.75)); }
+.flow .lbl { fill: var(--text); font-family: var(--f-body); }
+.flow .lbl.title { font: 700 19px var(--f-head); }
+.flow .lbl.st { font: 700 17px var(--f-head); }
+.flow .lbl.small { font: 500 12.5px var(--f-body); fill: var(--muted); }
+.flow .lbl.small.strong { fill: var(--text); font-weight: 600; }
+.flow .lbl.tag { font: 700 12px var(--f-head); letter-spacing: 0.2em; fill: hsl(224 85% 68%); }
+.flow-steps { margin-top: 6px; }
+
+/* the Edit step: the focus of the diagram */
+.flow-wide .edit-stage rect { stroke: url(#eg-w); }
+.flow-narrow .edit-stage rect { stroke: url(#eg-n); }
+.flow .edit-stage rect { stroke-width: 2.6; fill: hsl(260 60% 55% / 0.1); animation: edit-glow 3.2s ease-in-out infinite; }
+.flow .stage.edit-stage.lit rect { filter: drop-shadow(0 0 14px hsl(318 90% 65% / 0.8)); }
+@keyframes edit-glow { 0%, 100% { filter: drop-shadow(0 0 5px hsl(46 95% 60% / 0.55)); } 50% { filter: drop-shadow(0 0 16px hsl(318 90% 65% / 0.7)); } }
+.flow .lbl.edit-title { font: 700 22px var(--f-head); letter-spacing: 0.16em; fill: var(--text); }
+.flow .chip rect { fill: hsl(0 0% 50% / 0.1); stroke-width: 1.4; transition: fill 0.2s, filter 0.2s; }
+.flow .chip > text { font: 600 12.5px var(--f-body); fill: var(--text); }
+.flow .chip.c-pin rect { stroke: hsl(46 96% 60%); } .flow .chip.c-pin.on rect { fill: hsl(46 96% 60% / 0.38); filter: drop-shadow(0 0 7px hsl(46 96% 60% / 0.9)); }
+.flow .chip.c-weight rect { stroke: hsl(318 88% 64%); } .flow .chip.c-weight.on rect { fill: hsl(318 88% 64% / 0.38); filter: drop-shadow(0 0 7px hsl(318 90% 64% / 0.9)); }
+.flow .chip.c-rewrite rect { stroke: hsl(186 92% 54%); } .flow .chip.c-rewrite.on rect { fill: hsl(186 92% 54% / 0.38); filter: drop-shadow(0 0 7px hsl(186 95% 55% / 0.9)); }
+.flow .chip.c-cut rect { stroke: hsl(18 94% 60%); } .flow .chip.c-cut.on rect { fill: hsl(18 94% 60% / 0.38); filter: drop-shadow(0 0 7px hsl(18 95% 60% / 0.9)); }
+
+.edit-focus { margin-top: 18px; padding: clamp(16px, 2.4vw, 30px); border-radius: 22px; border: 1px solid transparent; background: linear-gradient(var(--bg), var(--bg)) padding-box, linear-gradient(120deg, hsl(46 95% 62%), hsl(318 85% 64%), hsl(186 92% 58%), hsl(18 92% 62%)) border-box; box-shadow: 0 0 34px -10px hsl(318 85% 62% / 0.55); }
+.edit-focus h3 { margin: 0 0 6px; font-size: clamp(1.3rem, 2.2vw, 1.8rem); }
+.edit-focus > p { margin: 0 0 16px; color: var(--muted); max-width: 900px; }
+.edit-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 14px; }
+.ed { border-radius: 14px; padding: 14px 16px; border: 1px solid var(--line); border-top-width: 4px; background: color-mix(in srgb, var(--panel) 80%, transparent); }
+.ed b { display: block; font-family: var(--f-head); font-size: 1.08rem; margin-bottom: 4px; }
+.ed span { color: var(--muted); font-size: 0.95rem; }
+.ed-pin { border-top-color: hsl(46 96% 60%); } .ed-weight { border-top-color: hsl(318 88% 64%); } .ed-rewrite { border-top-color: hsl(186 92% 54%); } .ed-cut { border-top-color: hsl(18 94% 60%); }
+@media (prefers-reduced-motion: reduce) { .flow .edit-stage rect { animation: none; } }
+
+/* the eye in the "You" box */
+.flow .eye-shape { fill: color-mix(in srgb, var(--bg) 60%, transparent); stroke: hsl(214 90% 70%); stroke-width: 1.8; }
+.flow .eye-iris { fill: hsl(214 90% 58%); filter: drop-shadow(0 0 4px hsl(200 95% 62% / 0.9)); }
+.flow .eye-pupil { fill: #0a0f24; }
+.flow .eye-glint { fill: #fff; }
+.flow .eye-beam { fill: url(#ey-g); }
