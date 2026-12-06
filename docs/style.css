@@ -42,7 +42,7 @@ code { background: var(--code-bg); padding: 0.1em 0.35em; border-radius: 4px; }
 .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
 
 /* top bar */
-.top { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 70%, transparent); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+.top { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 90%, transparent); border-bottom: 1px solid var(--line); }
 .top .wrap { display: flex; align-items: center; gap: 22px; height: 54px; }
 .brand { font-weight: 700; font-size: 1.15rem; letter-spacing: 0.02em; text-decoration: none; color: var(--text); }
 .top nav { display: flex; gap: 18px; margin-left: auto; flex-wrap: wrap; }
@@ -126,23 +126,19 @@ footer { border-top: 1px solid var(--line); padding: 28px 0 48px; color: var(--m
 }
 
 /* ---------- depth, glitter and motion ---------- */
-@property --ang { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
-@property --sp { syntax: "<length>"; inherits: false; initial-value: 0px; }
-:root { --h: 250; }
+:root { --h: 224; }
 
 /* the scene behind the page (drawn by fx.js) */
 #bg { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
 
-/* boxes: stones with a glittering edge that fades inwards */
+/* boxes: stones with a blue edge that fades inwards (static, so scrolling stays cheap) */
 .point, .step, .note, .demo-frame {
   position: relative;
   border-color: transparent;
   box-shadow:
-    inset 0 0 14px 0 hsl(var(--h) 90% 66% / 0.5),
-    inset 0 0 3px 0 hsl(calc(var(--h) + 50) 95% 75% / 0.7),
-    0 14px 30px -18px rgba(0, 0, 0, 0.45);
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
+    inset 0 0 12px 0 hsl(var(--h) 85% 62% / 0.4),
+    inset 0 0 3px 0 hsl(214 90% 76% / 0.6),
+    0 12px 26px -18px rgba(0, 0, 0, 0.4);
 }
 .point::after, .step::after, .note::after, .demo-frame::after {
   content: "";
@@ -153,19 +149,15 @@ footer { border-top: 1px solid var(--line); padding: 28px 0 48px; color: var(--m
   pointer-events: none;
   z-index: 2;
   background:
-    radial-gradient(1.6px 1.6px at 20% 30%, #fff 55%, transparent) var(--sp) 0 / 60px 60px,
-    radial-gradient(1.2px 1.2px at 70% 65%, #fff 55%, transparent) 0 var(--sp) / 60px 60px,
-    radial-gradient(1.8px 1.8px at 45% 85%, #fffbd6 55%, transparent) calc(60px - var(--sp)) 0 / 60px 60px,
-    radial-gradient(150px circle at var(--mx, -300px) var(--my, -300px), rgba(255, 255, 255, 0.95), transparent 70%),
-    conic-gradient(from var(--ang), hsl(var(--h) 90% 62%), hsl(calc(var(--h) + 70) 95% 74%), hsl(calc(var(--h) + 150) 90% 62%), hsl(calc(var(--h) + 220) 95% 72%), hsl(var(--h) 90% 62%));
+    radial-gradient(1.4px 1.4px at 20% 30%, #fff 55%, transparent) 0 0 / 60px 60px,
+    radial-gradient(1.2px 1.2px at 70% 65%, #fff 55%, transparent) 0 0 / 60px 60px,
+    radial-gradient(150px circle at var(--mx, -300px) var(--my, -300px), rgba(255, 255, 255, 0.9), transparent 70%),
+    linear-gradient(135deg, hsl(224 85% 60%), hsl(206 90% 68%) 35%, hsl(236 80% 72%) 65%, hsl(216 90% 62%));
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   mask-composite: exclude;
-  animation: ring-spin 9s linear infinite, glit-drift 3.2s linear infinite;
 }
-@keyframes ring-spin { to { --ang: 360deg; } }
-@keyframes glit-drift { to { --sp: 60px; } }
 
 /* pebbles: they lift and roll under the pointer, then settle back with a small wobble */
 .point, .step, .note {
@@ -175,8 +167,8 @@ footer { border-top: 1px solid var(--line); padding: 28px 0 48px; color: var(--m
 .point.hot, .step.hot, .note.hot { transition: transform 0.12s ease-out, box-shadow 0.3s; z-index: 3; }
 .point.hot, .step.hot, .note.hot {
   box-shadow:
-    inset 0 0 18px 1px hsl(var(--h) 95% 68% / 0.65),
-    inset 0 0 4px 0 hsl(calc(var(--h) + 50) 95% 80% / 0.85),
+    inset 0 0 16px 1px hsl(var(--h) 90% 66% / 0.55),
+    inset 0 0 4px 0 hsl(214 95% 80% / 0.8),
     var(--sx, 0px) calc(var(--sy, 0px) + 22px) 38px -14px rgba(0, 0, 0, 0.55);
 }
 
@@ -185,13 +177,9 @@ footer { border-top: 1px solid var(--line); padding: 28px 0 48px; color: var(--m
 .js .point.in, .js .step.in, .js .note.in, .js .demo-frame.in { translate: 0 0; opacity: 1; }
 .js .point.hot, .js .step.hot, .js .note.hot { transition: translate 0.8s, opacity 0.8s, transform 0.12s ease-out, box-shadow 0.3s; }
 
-.hero h1 { background: linear-gradient(100deg, var(--text), hsl(var(--h) 80% 55%)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hero h1 { background: linear-gradient(100deg, var(--text), hsl(224 80% 58%)); -webkit-background-clip: text; background-clip: text; color: transparent; }
 
 @media (prefers-reduced-motion: reduce) {
-  .point::after, .step::after, .note::after, .demo-frame::after { animation: none; }
   .js .point, .js .step, .js .note, .js .demo-frame { translate: 0 0; opacity: 1; }
   .point, .step, .note { transition: none; }
-}
-@media (max-width: 640px) {
-  .point, .step, .note, .demo-frame { -webkit-backdrop-filter: none; backdrop-filter: none; }
 }

@@ -75,7 +75,7 @@
   function r2() { seed2 = (seed2 * 48271) % 2147483647; return seed2 / 2147483647; }
   function build() {
     shapes = [];
-    var n = W < 700 ? 22 : 40;
+    var n = W < 700 ? 8 : 16;
     for (var i = 0; i < n; i++) {
       shapes.push({
         g: GEOS[Math.floor(r2() * GEOS.length)],
@@ -83,16 +83,16 @@
         s: 26 + r2() * 70,
         a: r2() * 6.28, b: r2() * 6.28, c: r2() * 6.28,
         va: (r2() - 0.5) * 0.6, vb: (r2() - 0.5) * 0.6, vc: (r2() - 0.5) * 0.4,
-        hue: r2() * 80 - 40,
+        hue: r2() * 24 - 12,
       });
     }
   }
   function resize() {
-    dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    dpr = 1;
     W = window.innerWidth; H = window.innerHeight;
     cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    if (!shapes.length || (W < 700) !== (shapes.length < 30)) build();
+    if (!shapes.length || (W < 700) !== (shapes.length < 12)) build();
   }
   resize();
   window.addEventListener("resize", function () { resize(); if (reduce) draw(0); });
@@ -100,16 +100,16 @@
   var mx = 0, my = 0, camX = 0, camY = 0;
   window.addEventListener("pointermove", function (e) { mx = e.clientX / W - 0.5; my = e.clientY / H - 0.5; }, { passive: true });
 
-  var lastScroll = window.scrollY, vel = 0, hue = 250;
+  var lastScroll = window.scrollY, vel = 0, hue = 224;
   function sceneHue() {
     var max = Math.max(1, document.documentElement.scrollHeight - H);
-    return 240 + (window.scrollY / max) * 170; // indigo, through teal and green, to amber
+    return 222 + (window.scrollY / max) * 28; // shades of blue only
   }
 
   function draw(t) {
     var isDark = dark.matches;
     ctx.clearRect(0, 0, W, H);
-    var camZ = window.scrollY * 0.9 + t * 14;
+    var camZ = window.scrollY * 0.9 + t * 10;
     var f = Math.min(W, 1200) * 0.9 + H * 0.2;
     var cx = W / 2 - camX, cy = H / 2 - camY;
     var list = [];
@@ -161,7 +161,7 @@
         var alpha = fade * (isDark ? 0.42 : 0.3);
         ctx.fillStyle = "hsla(" + (hue + sh.hue) + ",75%," + light + "%," + alpha + ")";
         ctx.fill();
-        ctx.strokeStyle = "hsla(" + (hue + sh.hue + 30) + ",85%," + (isDark ? 75 : 45) + "%," + fade * 0.5 + ")";
+        ctx.strokeStyle = "hsla(" + (hue + sh.hue + 6) + ",85%," + (isDark ? 75 : 45) + "%," + fade * 0.5 + ")";
         ctx.lineWidth = 1;
         ctx.stroke();
       }
@@ -169,17 +169,19 @@
   }
 
   var start = performance.now();
+  var lastDraw = 0;
   function frame(now) {
+    requestAnimationFrame(frame);
+    if (now - lastDraw < 33) return; // about 30 frames a second is plenty for a backdrop
+    lastDraw = now;
     var t = (now - start) / 1000;
     var y = window.scrollY;
     vel = vel * 0.9 + (y - lastScroll) * 0.1; lastScroll = y;
     hue += (sceneHue() - hue) * 0.06;
     camX += (mx * 220 - camX) * 0.05;
     camY += (my * 140 - camY) * 0.05;
-    root.style.setProperty("--h", hue.toFixed(1));
     draw(t);
-    requestAnimationFrame(frame);
   }
-  if (reduce) { root.style.setProperty("--h", sceneHue().toFixed(1)); draw(0); }
+  if (reduce) { draw(0); }
   else requestAnimationFrame(frame);
 })();
