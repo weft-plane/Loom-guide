@@ -264,3 +264,4 @@ code { overflow-wrap: anywhere; }
 .copy { font-family: var(--f-body); }
 /* never scroll sideways: anything wider than the screen is clipped, not revealed as empty space */
 html, body { max-width: 100%; overflow-x: clip; }
+.hero p.lead { text-wrap: balance; }
