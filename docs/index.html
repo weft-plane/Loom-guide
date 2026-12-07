@@ -208,16 +208,23 @@
 
       <section id="download">
         <div class="wrap">
-          <h2>Download for Windows</h2>
-          <p class="sub">No Rust or Node needed: a ready-made build of Loom for Windows (64-bit).</p>
+          <h2>Download a prebuilt binary</h2>
+          <p class="sub">No Rust or Node needed: ready-made builds of Loom for Windows, macOS and Linux.</p>
           <div class="btns">
-            <a class="btn primary" href="https://github.com/weft-plane/Loom/releases/latest/download/loom.zip">Download loom.zip (4.9 MB)</a>
+            <a class="btn primary" href="https://github.com/weft-plane/Loom/releases/download/v0.1.1/loom-v0.1.1-windows-x86_64.zip">Windows (64-bit, 4.5 MB)</a>
+            <a class="btn primary" href="https://github.com/weft-plane/Loom/releases/download/v0.1.1/loom-v0.1.1-linux-x86_64.tar.gz">Linux (x86_64, 5.4 MB)</a>
+            <a class="btn primary" href="https://github.com/weft-plane/Loom/releases/download/v0.1.1/loom-v0.1.1-macos-arm64.tar.gz">macOS (Apple Silicon)</a>
+            <a class="btn primary" href="https://github.com/weft-plane/Loom/releases/download/v0.1.1/loom-v0.1.1-macos-x86_64.tar.gz">macOS (Intel)</a>
             <a class="btn" href="https://github.com/weft-plane/Loom/releases/latest" target="_blank" rel="noopener">Release notes</a>
           </div>
           <ol class="steps" style="margin-top: 18px">
             <li class="step">
-              <h3>Unzip it and double-click <code>loom.exe</code></h3>
+              <h3>Windows: unzip it and double-click <code>loom.exe</code></h3>
               <p>A window opens and your browser goes to Loom. If the browser does not open, go to <code>http://localhost:7070</code>. Closing the window stops Loom.</p>
+            </li>
+            <li class="step">
+              <h3>macOS / Linux: untar it and run <code>./loom</code></h3>
+              <p><code>tar xzf loom-v0.1.1-linux-x86_64.tar.gz &amp;&amp; cd loom-v0.1.1-linux-x86_64 &amp;&amp; ./loom</code> (swap in the macOS archive name on macOS). Then open <code>http://localhost:7070</code>.</p>
             </li>
             <li class="step">
               <h3>Point your agent at it</h3>
@@ -226,8 +233,10 @@
           </ol>
           <p class="note warn">
             <b>Early preview.</b> Windows may show a "Windows protected your PC" warning the first time, because the file is not signed: choose
-            "More info", then "Run anyway", if you trust this page. macOS and Linux: build from source below. To check the file, its SHA-256 is
-            <code>eaf762980ecb699ff6f5a7e26f3b73c0a085b11b9948649500732a8b2f5f710a</code> (<code>Get-FileHash loom.zip</code> in PowerShell).
+            "More info", then "Run anyway", if you trust this page. macOS may similarly warn about an unidentified developer: right-click the
+            binary and choose "Open", or run <code>xattr -d com.apple.quarantine ./loom</code> first. To check a download, compare its SHA-256
+            against the matching <code>.sha256</code> file next to it on the <a href="https://github.com/weft-plane/Loom/releases/tag/v0.1.1" target="_blank" rel="noopener">release page</a>
+            (<code>sha256sum loom-v0.1.1-linux-x86_64.tar.gz</code> on Linux, <code>shasum -a 256 ...</code> on macOS, <code>Get-FileHash ...</code> in PowerShell).
           </p>
         </div>
       </section>
