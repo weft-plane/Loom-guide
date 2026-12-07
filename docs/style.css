@@ -174,17 +174,18 @@ footer { border-top: 1px solid var(--line); padding: 28px 0 48px; color: var(--m
     var(--sx, 0px) calc(var(--sy, 0px) + 22px) 38px -14px rgba(0, 0, 0, 0.55);
 }
 
-/* the demo box breathes: a soft outer glow brightens and fades on a slow loop */
-.demo-frame { animation: demo-glow 3.6s ease-in-out infinite; }
+/* the demo box breathes: a soft outer glow brightens and fades on a slow loop,
+   held bright longer than it's dim, and never fully off */
+.demo-frame { animation: demo-glow 4.8s ease-in-out infinite; }
 @keyframes demo-glow {
   0%, 100% {
     box-shadow:
       inset 0 0 12px 0 hsl(var(--h) 85% 62% / 0.4),
       inset 0 0 3px 0 hsl(214 90% 76% / 0.6),
       0 12px 26px -18px rgba(0, 0, 0, 0.4),
-      0 0 0 0 hsl(var(--h) 90% 65% / 0);
+      0 0 10px 1px hsl(var(--h) 90% 65% / 0.14);
   }
-  50% {
+  15%, 75% {
     box-shadow:
       inset 0 0 12px 0 hsl(var(--h) 85% 62% / 0.4),
       inset 0 0 3px 0 hsl(214 90% 76% / 0.6),
